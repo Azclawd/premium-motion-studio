@@ -30,6 +30,7 @@ Contact sheet at 1 fps, plus stills at every join, every card in/out and every p
 - [ ] Story beats named in the VO visible on footage
 - [ ] No empty or grey frame at seams; end frame clean
 - [ ] Claims match the profile; sample figures labelled
+- [ ] Voiceover and captions use considerate, people-first language (craft.md §9)
 - [ ] Profile additions and burned-before checks
 - [ ] Watched once on a phone with sound (if you can't hear audio, say so)
 

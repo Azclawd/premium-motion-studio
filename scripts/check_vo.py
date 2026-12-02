@@ -28,7 +28,8 @@ def stt(path):
     return json.load(urllib.request.urlopen(req)).get("text", "")
 
 
-norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower())
+NUM = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+norm = lambda s: " ".join(NUM.get(w, w) for w in re.sub(r"[^a-z0-9 ]", " ", s.lower()).split())  # "fifteen" == "15"
 bad = 0
 for lid, text in lines.items():
     if only and lid not in only:

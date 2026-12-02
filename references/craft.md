@@ -9,6 +9,7 @@
 6. Cuts, dissolves, pacing, sound
 7. End frames and CTA
 8. Variety across a set
+9. Considerate language
 
 ---
 
@@ -74,3 +75,11 @@ Cards floating over darkened footage look pasted on. Instead:
 - Alternate dark and light openers.
 - Vary the point of view: the user's side, their client's/customer's side, an owner's view.
 - Retire films that overlap and reuse their footage elsewhere.
+
+## 9. Considerate language (people-first, especially in health, care and money)
+- Never reduce a person to a diagnosis or a score ("her depression score", "an anxious client"). Prefer neutral, people-first words: "her first check-in", "four points better".
+- Don't use a client's or customer's distress as the hook ("after they cried in your room"); describe the situation, not their pain.
+- Avoid words that blame or diminish the people the product serves ("no-shows", "chasing", "difficult clients"); prefer "missed sessions", "reminding", "a hard week".
+- Avoid words implying the work is dirty or shameful ("keeps it clean"); say what it protects ("stays about the work").
+- On-screen product UI may keep the product's real labels (e.g. a measure's official name), but the voiceover and captions stay people-first.
+- Read every VO line aloud as if the person it describes were watching.
