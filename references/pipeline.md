@@ -6,6 +6,7 @@
 - Back up the previous version of any film before overwriting it (`_previous/<date>/`). The user may prefer the old one.
 
 ## 2. Voiceover as the clock
+Scripts: `scripts/gen_vo.py script.json out_dir` then `scripts/check_vo.py script.json out_dir`.
 - Generate VO per line with word-level timestamps (e.g. ElevenLabs `with-timestamps`). Store `{text, words: [[word, start, end]], dur}` per line id.
 - **Line ids must be unique across every film in the project.** A reused id silently overwrites another film's audio and timings; add a duplicate check to the generator.
 - Respell brand names for TTS (e.g. "Nova-ly" for "Novaly") and verify with speech-to-text after generating.
@@ -13,6 +14,7 @@
 - Lengthen a gap rather than cut a proof hold short.
 
 ## 3. Rendering and encoding
+Script: `scripts/finish.sh raw.mp4 out_dir name [--ui] [--cbr 12000]`.
 - Masters: 1080×1920 @ 30 fps, H.264, video ≥ 10 Mbps, AAC ≥ 256 kbps.
   - Footage-heavy films reach this at crf ≈ 10.
   - Flat UI/stage films compress far below it at any crf. Render a lossless/ProRes intermediate and encode at constant bitrate (`-b:v`, `-minrate` and `-maxrate` equal, `-x264-params nal-hrd=cbr`), or use a target bitrate.

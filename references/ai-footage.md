@@ -36,6 +36,7 @@ Check 3–4 frames per clip, then go frame by frame wherever it will be used:
 Record a verdict per clip: PASS / FIX (usable window or crop) / FAIL, with the source time window.
 
 ## 6. Preparing clips for the edit
+Use `scripts/prep_ai.sh <src> <out> [start_s] [speed]` (upscale + interpolate + grade) and `scripts/sharpen.sh` for soft clips.
 - Upscale (e.g. Real-ESRGAN ×2) and interpolate to 60 fps (e.g. RIFE) so slow playback never repeats frames.
 - Apply a light sharpen (`cas` + mild `unsharp`) to soft clips, checked at full size for halos.
 - Replace shallow-focus or soft shots rather than over-sharpening them.

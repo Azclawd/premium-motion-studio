@@ -21,7 +21,12 @@ git clone https://github.com/<you>/premium-motion-studio ~/.claude/skills/premiu
 
 **Other agents:** point the agent at `SKILL.md`; it is plain markdown with progressive references.
 
-Requirements for the QA gate: Python 3.9+, plus `ffmpeg` and `ffprobe` from a build that includes `blurdetect` (ffmpeg 6+).
+Then install the tools it uses (it checks first and asks before each download):
+```bash
+bash ~/.claude/skills/premium-motion-studio/scripts/install_deps.sh --check   # what's missing
+bash ~/.claude/skills/premium-motion-studio/scripts/install_deps.sh           # install it
+```
+Dependencies: ffmpeg 6+, Node.js 18+ (Remotion), Python 3.9+, Real-ESRGAN ncnn-vulkan and RIFE ncnn-vulkan (AI upscale + 60 fps interpolation, downloaded from their official GitHub releases), an ElevenLabs API key for voiceover, and optional companion skills (`remotion-dev/skills`, `elevenlabs/skills`).
 
 ## Use
 Just ask: *"Make launch videos for my app"*, *"Plan a content slate for our product"*, *"Why does this reel look cheap?"* or *"QA these renders"*. On the first run the skill onboards you; afterwards it reads your profile.
@@ -44,7 +49,12 @@ premium-motion-studio/
 │   ├── pipeline.md                  # VO-as-clock, rendering, encoding, loudness
 │   ├── qa.md                        # automated gate + eye-check checklist + review rhythm
 │   └── release.md                   # slate, release order, supporting content
-├── scripts/qa_gate.py
+├── scripts/
+│   ├── install_deps.sh              # check + install every dependency
+│   ├── gen_vo.py / check_vo.py      # voiceover with word timestamps + pronunciation check
+│   ├── prep_ai.sh / sharpen.sh      # AI clip upscale, 60 fps interpolation, sharpen
+│   ├── finish.sh                    # loudness, phone copy, contact sheet, gate
+│   └── qa_gate.py                   # automated QA gate
 └── assets/studio-profile.template.md
 ```
 
