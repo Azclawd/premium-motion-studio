@@ -15,7 +15,7 @@ It packages a method battle-tested on a real product launch — about 15 finishe
 ## Install
 **Claude Code:** copy the folder into your skills directory.
 ```bash
-git clone https://github.com/<you>/premium-motion-studio ~/.claude/skills/premium-motion-studio
+git clone https://github.com/Azclawd/premium-motion-studio ~/.claude/skills/premium-motion-studio
 ```
 **Claude.ai / Claude apps:** zip the folder (or use a packaged `.skill`) and add it under Settings → Capabilities → Skills.
 
