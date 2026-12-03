@@ -21,16 +21,16 @@ case "$GRADE" in
   warm) G="eq=contrast=1.04:saturation=0.92:gamma=1.02,colorbalance=rs=0.05:gs=0.01:bs=-0.04:rm=0.04:bm=-0.03,vignette=PI/5," ;;
   *)    G="" ;;
 esac
-FPS="${SRC_FPS:-$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$SRC" | python3 -c 'import sys;n,d=sys.stdin.read().strip().split("/");print(round(int(n)/int(d),3))')}"
+FPS="${SRC_FPS:-$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$SRC" </dev/null | python3 -c 'import sys;n,d=sys.stdin.read().strip().split("/");print(round(int(n)/int(d),3))')}"
 
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/in" "$T/up" "$T/rife" "$(dirname "$OUT")"
-ffmpeg -v error -y -ss "$SS" -i "$SRC" -an -fps_mode passthrough "$T/in/%05d.png"
+ffmpeg -nostdin -v error -y -ss "$SS" -i "$SRC" -an -fps_mode passthrough "$T/in/%05d.png"
 n=$(ls "$T/in" | wc -l | tr -d ' ')
-(cd "$A/esrgan" && ./realesrgan-ncnn-vulkan -i "$T/in" -o "$T/up" -n realesr-animevideov3 -s 2 -f png >/dev/null 2>&1)
+(cd "$A/esrgan" && ./realesrgan-ncnn-vulkan </dev/null -i "$T/in" -o "$T/up" -n realesr-animevideov3 -s 2 -f png >/dev/null 2>&1)
 target=$(python3 -c "print(round($n*60/$FPS/$SPEED))")
-(cd "$RIFE_DIR" && ./rife-ncnn-vulkan -i "$T/up" -o "$T/rife" -m rife-v4.6 -n "$target" -f %05d.png >/dev/null 2>&1)
-ffmpeg -v error -y -framerate 60 -i "$T/rife/%05d.png" \
+(cd "$RIFE_DIR" && ./rife-ncnn-vulkan </dev/null -i "$T/up" -o "$T/rife" -m rife-v4.6 -n "$target" -f %05d.png >/dev/null 2>&1)
+ffmpeg -nostdin -v error -y -framerate 60 -i "$T/rife/%05d.png" \
   -vf "scale=${W_}:${H_}:force_original_aspect_ratio=increase,crop=${W_}:${H_},${G}cas=0.25,format=yuv420p" \
   -c:v libx264 -preset slow -crf 14 -tune film "$OUT"
-echo "$(basename "$OUT")  src_frames=$n  out_frames=$target  $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")s"
+echo "$(basename "$OUT")  src_frames=$n  out_frames=$target  $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT" </dev/null)s"
